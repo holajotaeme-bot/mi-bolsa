@@ -110,8 +110,13 @@ def block(sym, name):
     dr = rows(d, True)
     mr = rows(m)
     p = meta.get("regularMarketPrice") or dr[-1][1]
-    if dr and abs(dr[-1][1] - p) / p > 1e-9:
-        dr[-1] = (dr[-1][0], p, dr[-1][2])
+    mt = meta.get("regularMarketTime")
+    if dr and mt:
+        today = datetime.fromtimestamp(mt, timezone.utc).strftime("%Y-%m-%d")
+        if dr[-1][0] == today:
+            dr[-1] = (today, p, dr[-1][2])
+        elif dr[-1][0] < today:
+            dr.append((today, p, meta.get("regularMarketVolume") or 0))
     c = [r[1] for r in dr]
     vol = [r[2] for r in dr]
     ma = lambda n: avg(c[-n:]) if len(c) >= n else None  # noqa: E731
