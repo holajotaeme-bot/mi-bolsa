@@ -4,6 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mi bolsa</title>
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Mi bolsa">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="theme-color" content="#000000">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -283,7 +290,7 @@ function load(manual){
  return fetch('data.txt?t='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.text()}).then(txt=>{
   S=[];T=[];const g=txt.match(/^#GEN\|(\d+)/m);GEN=g?+g[1]:0;parse(txt);ALERTS=loadLocal();
   const ts=GEN||Math.max(...S.map(s=>s.t));const t=new Date(ts*1000);
-  $('upd').textContent='Datos de las '+t.toLocaleString('es-ES',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit',timeZone:'Europe/Madrid'})+' · Yahoo Finanzas (con retraso). Se actualiza solo cada 15 min con la bolsa abierta.';
+  $('upd').textContent='Datos del '+t.toLocaleString('es-ES',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit',timeZone:'Europe/Madrid'})+' · Yahoo Finanzas (con retraso). Se actualiza solo cada 15 min con la bolsa abierta.';
   $('src').textContent='Fuente: Yahoo Finanzas. Oro: futuro COMEX en $/onza; € al cambio de '+nf(FX,4)+' $/€. Fondo Vanguard: valor liquidativo (ISIN IE00B1G3DH73).';
   const open=cur;renderList();renderTurnover();if(open!=null&&S[open]){cur=open;renderSheet()}
   b.textContent=manual?'✓ Al día':'Actualizar';setTimeout(()=>{b.textContent='Actualizar'},2500);
